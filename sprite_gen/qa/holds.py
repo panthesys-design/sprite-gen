@@ -588,8 +588,17 @@ def run(**kwargs: object) -> int:
         print(f"inspect-holds: {nothing}", file=sys.stderr)
         return 2
     if report["unlisted"]:
-        runs = "; ".join(f"{name} {', '.join(str(r['from']) if r['from'] == r['to'] else f'{r['from']}-{r['to']}' for r in row['unlistedRuns'])}"
-                         for name, row in report["table"].items() if row["unlisted"])
+        runs = "; ".join(
+            "{} {}".format(
+                name,
+                ", ".join(
+                    str(r["from"]) if r["from"] == r["to"] else "{}-{}".format(r["from"], r["to"])
+                    for r in row["unlistedRuns"]
+                ),
+            )
+            for name, row in report["table"].items()
+            if row["unlisted"]
+        )
         many = report["unlisted"] > 1
         print(f"inspect-holds: {report['unlisted']} frame{'s' if many else ''} show{'' if many else 's'} the picture of the "
               f"frame before and {'are' if many else 'is'} on no list: {runs}", file=sys.stderr)
